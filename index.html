@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweet Little Mushroom 🍄💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Nunito:wght@300;400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #d4607a;
+    --soft-rose:  #f2a0b5;
+    --blush:      #fce8ee;
+    --sage:       #9bbf9e;
+    --soft-sage:  #dff0e0;
+    --mushroom:   #c4a882;
+    --warm-cream: #fff8f2;
+    --deep-bg:    #1e0e18;
+    --text-dark:  #2e1025;
+    --text-mid:   #7a4060;
+    --text-light: #b890a0;
+    --gold:       #e8c06a;
+    --lavender:   #c2a8e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--warm-cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='24'%3E🍄%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* ── FLOATING BACKGROUND ── */
+  #floaties {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .floatie {
+    position: absolute;
+    top: -80px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.7); }
+    8%   { opacity: 0.45; }
+    88%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(400deg) scale(1); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 3rem 2rem;
+    position: relative; z-index: 1;
+    background:
+      radial-gradient(ellipse at 65% 25%, #ffe4f0 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 85%, #e8dff5 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 60%, #f5ffe8 0%, transparent 45%),
+      #fff8f2;
+    overflow: hidden;
+  }
+
+  /* soft glow ring */
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,96,122,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: glowPulse 5s ease-in-out infinite;
+  }
+  @keyframes glowPulse { 0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-50%) scale(1.18);} }
+
+  .mushroom-icon {
+    font-size: 5.5rem;
+    display: block;
+    animation: mushBob 3.5s ease-in-out infinite, fadeUp 0.9s ease both;
+    filter: drop-shadow(0 12px 28px rgba(212,96,122,0.3));
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s;
+  }
+  .mushroom-icon:hover { transform: scale(1.2) rotate(-8deg); }
+  @keyframes mushBob { 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-14px) rotate(3deg);} }
+
+  .hero-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: white;
+    background: linear-gradient(90deg, var(--rose), var(--lavender), var(--sage));
+    padding: 0.38rem 1.3rem; border-radius: 100px;
+    margin-bottom: 1.6rem; display: inline-block;
+    animation: fadeUp 0.8s 0.15s ease both;
+    box-shadow: 0 4px 22px rgba(212,96,122,0.35);
+  }
+
+  .hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 8.5vw, 7rem);
+    font-weight: 700; line-height: 1.05;
+    background: linear-gradient(140deg, #b8354f, #9b59b6, #4a9b6f, #c4a882);
+    background-size: 300%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.8s 0.25s ease both, colorFlow 8s linear infinite;
+    margin-bottom: 0.4rem;
+  }
+  @keyframes colorFlow { 0%,100%{background-position:0%;} 50%{background-position:100%;} }
+
+  .hero-name-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: white;
+    border: 2px solid rgba(212,96,122,0.2);
+    border-radius: 100px;
+    padding: 0.5rem 1.4rem;
+    margin: 0.5rem 0 1.5rem;
+    box-shadow: 0 4px 20px rgba(212,96,122,0.1);
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-name-tag span.mush { font-size: 1.3rem; }
+  .hero-name-tag span.name-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem; color: var(--rose);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 300;
+    font-size: clamp(1rem, 2.4vw, 1.4rem);
+    color: var(--text-mid);
+    max-width: 480px; line-height: 1.7;
+    animation: fadeUp 0.8s 0.45s ease both;
+    margin-bottom: 2.5rem;
+  }
+
+  .scroll-cue {
+    animation: fadeUp 0.8s 0.7s ease both, nudge 2.5s 1.5s ease-in-out infinite;
+    font-size: 2rem; display: block; color: var(--soft-rose);
+  }
+  @keyframes nudge { 0%,100%{transform:translateY(0);} 55%{transform:translateY(10px);} }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(32px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SHARED SECTION STYLES ── */
+  section { position: relative; z-index: 1; }
+  .s-inner { max-width: 860px; margin: 0 auto; padding: 5.5rem 2rem; }
+
+  .s-eyebrow {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.26em;
+    text-transform: uppercase; display: block; margin-bottom: 0.7rem;
+  }
+  .s-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 1.4rem;
+    color: var(--text-dark);
+  }
+  .s-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2vw, 1.22rem);
+    line-height: 2; color: var(--text-mid);
+    font-weight: 300;
+  }
+
+  /* ── GRATITUDE SECTION ── */
+  .gratitude { background: linear-gradient(160deg, #fff3f7 0%, #f4f0ff 100%); }
+  .gratitude .s-eyebrow { color: var(--rose); }
+
+  .three-pillars {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .pillar {
+    background: white;
+    border-radius: 28px;
+    padding: 2.2rem 1.6rem;
+    border: 1.5px solid rgba(212,96,122,0.1);
+    box-shadow: 0 6px 28px rgba(212,96,122,0.07);
+    position: relative; overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(212,96,122,0.04), rgba(155,89,182,0.04));
+    opacity: 0; transition: opacity 0.35s;
+  }
+  .pillar:hover { transform: translateY(-10px); box-shadow: 0 20px 48px rgba(212,96,122,0.16); }
+  .pillar:hover::before { opacity: 1; }
+  .pillar::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    border-radius: 0 0 28px 28px;
+    transition: opacity 0.35s;
+    opacity: 0;
+  }
+  .pillar:nth-child(1)::after { background: linear-gradient(90deg, var(--rose), #e8a0b0); opacity: 0; }
+  .pillar:nth-child(2)::after { background: linear-gradient(90deg, #9b59b6, var(--lavender)); opacity: 0; }
+  .pillar:nth-child(3)::after { background: linear-gradient(90deg, var(--sage), #6aab70); opacity: 0; }
+  .pillar:hover::after { opacity: 1; }
+
+  .pillar-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  .pillar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 0.6rem;
+  }
+  .pillar p { font-size: 0.88rem; color: var(--text-light); line-height: 1.75; }
+
+  /* ── DEEP GRATITUDE NOTE ── */
+  .deep-note {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, #fce8ee, #ede4ff, #e8f5e9);
+    border-radius: 32px;
+    padding: 2.8rem 2.4rem;
+    border: 1.5px solid rgba(212,96,122,0.15);
+    position: relative; overflow: hidden;
+  }
+  .deep-note::before {
+    content: '"';
+    position: absolute; top: -20px; left: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; line-height: 1;
+    color: rgba(212,96,122,0.1);
+    pointer-events: none;
+  }
+  .deep-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 2; font-style: italic; font-weight: 300;
+    color: var(--text-mid);
+    position: relative; z-index: 1;
+  }
+  .deep-note .note-sign {
+    display: block; margin-top: 1.2rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem; color: var(--rose);
+    text-align: right;
+  }
+
+  /* ── APOLOGY SECTION ── */
+  .apology { background: var(--warm-cream); }
+  .apology .s-eyebrow { color: var(--lavender); }
+
+  .sorry-intro {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.1vw, 1.22rem);
+    line-height: 2; font-style: italic; font-weight: 300;
+    color: var(--text-mid);
+    padding: 2rem 2rem;
+    background: linear-gradient(135deg, #f4f0ff, #fff0f5);
+    border-radius: 24px;
+    border-left: 4px solid var(--lavender);
+  }
+
+  .sorry-list {
+    list-style: none; margin-top: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .sorry-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: white;
+    border-radius: 20px;
+    border: 1.5px solid rgba(201,162,230,0.2);
+    box-shadow: 0 3px 16px rgba(201,162,230,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .sorry-list li:hover { transform: translateX(6px); box-shadow: 0 6px 24px rgba(212,96,122,0.1); }
+  .sorry-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .sorry-list .sorry-text {
+    display: flex; flex-direction: column; gap: 0.2rem;
+  }
+  .sorry-list strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; color: var(--text-dark);
+  }
+  .sorry-list span {
+    font-size: 0.85rem; color: var(--text-light); line-height: 1.6;
+  }
+
+  .apology-close {
+    margin-top: 2.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 2; font-style: italic; font-weight: 300;
+    color: var(--text-mid); text-align: center;
+    padding: 0 1rem;
+  }
+
+  /* ── PROMISES ── */
+  .promises {
+    background: linear-gradient(160deg, #f0ffe8 0%, #fff0f5 100%);
+  }
+  .promises .s-eyebrow { color: var(--sage); }
+
+  .promise-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.1rem;
+  }
+  .promise-card {
+    background: white;
+    border-radius: 22px;
+    padding: 1.8rem 1.3rem;
+    text-align: center;
+    border: 1.5px solid rgba(155,191,158,0.2);
+    box-shadow: 0 4px 20px rgba(155,191,158,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .promise-card:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 16px 36px rgba(212,96,122,0.13); }
+  .promise-num {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem; color: rgba(212,96,122,0.25);
+    display: block; line-height: 1;
+  }
+  .promise-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--text-dark); margin: 0.3rem 0;
+  }
+  .promise-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.65; }
+
+  /* ── FINAL LETTER ── */
+  .final-letter {
+    background: var(--deep-bg);
+    overflow: hidden; position: relative;
+  }
+  .final-letter::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(212,96,122,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(155,89,182,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 55%, rgba(74,155,111,0.08) 0%, transparent 40%);
+  }
+  .final-letter .s-inner { text-align: center; position: relative; z-index: 1; }
+
+  .final-letter .s-eyebrow { color: var(--gold); }
+  .final-letter .s-title {
+    font-size: clamp(2.4rem, 6.5vw, 5rem);
+    color: white;
+    text-shadow: 0 0 60px rgba(232,192,106,0.2);
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 2.1; font-style: italic; font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    max-width: 620px; margin: 1.5rem auto 2rem;
+  }
+
+  .letter-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(90deg, var(--gold), var(--soft-rose), var(--lavender));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block; margin-top: 0.5rem;
+    animation: mushBob 4s ease-in-out infinite;
+    filter: none;
+  }
+
+  .sign-off {
+    margin-top: 2.5rem;
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    color: rgba(255,255,255,0.55);
+  }
+
+  .final-mushroom {
+    font-size: 4rem; display: block;
+    margin-top: 2rem;
+    animation: mushBob 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 24px rgba(232,192,106,0.3));
+  }
+
+  /* ── CLOSING MESSAGE ── */
+  .closing-msg {
+    background: linear-gradient(160deg, #1e0e18 0%, #2a1030 60%, #1a1a2e 100%);
+    overflow: hidden; position: relative;
+  }
+  .closing-msg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(212,96,122,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(155,89,182,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(232,192,106,0.08) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .closing-star {
+    display: block; font-size: 4rem; margin-bottom: 1.5rem;
+    animation: starPulse 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(232,192,106,0.6));
+  }
+  @keyframes starPulse { 0%,100%{transform:scale(1) rotate(-5deg);} 50%{transform:scale(1.2) rotate(5deg);} }
+
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    line-height: 2.2; font-style: italic; font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    max-width: 600px; margin: 0 auto 2rem;
+  }
+  .closing-sign {
+    display: block; margin-top: 1rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    background: linear-gradient(90deg, var(--gold), var(--soft-rose));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: mushBob 4s ease-in-out infinite;
+  }
+
+  /* ── SPARKLE ON CLICK ── */
+  .pop {
+    position: fixed; pointer-events: none; z-index: 9999;
+    font-size: 1.6rem;
+    animation: popAway 0.9s ease forwards;
+  }
+  @keyframes popAway {
+    0%  { opacity:1; transform:scale(0) translateY(0); }
+    45% { opacity:1; transform:scale(1.6) translateY(-24px); }
+    100%{ opacity:0; transform:scale(0.8) translateY(-65px); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(36px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:480px) {
+    .sorry-list li { flex-direction: column; gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="floaties"></div>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <span class="mushroom-icon" id="mushroomBtn" onclick="popBurst(event, 12)">🍄</span>
+  <span class="hero-label">✨ A Message From the Heart ✨</span>
+  <h1>For My Sweet Little Mushroom</h1>
+
+  <div class="hero-name-tag">
+    <span class="mush">🍄</span>
+    <span class="name-text">Sweet Little Mushroom</span>
+    <span class="mush">💕</span>
+  </div>
+
+  <p class="hero-sub">
+    You are not just anyone to me.<br>
+    You are one of the most important people in my life —<br>
+    and it is time I said it properly.
+  </p>
+
+  <span class="scroll-cue">🌸</span>
+</section>
+
+
+<!-- ══════ GRATITUDE ══════ -->
+<section class="gratitude">
+  <div class="s-inner">
+    <span class="s-eyebrow reveal">💗 With the Deepest Gratitude</span>
+    <h2 class="s-title reveal">Thank You, Sweet Little Mushroom</h2>
+    <p class="s-body reveal">
+      Some people enter your life quietly — no grand entrance, no fanfare —
+      and yet somehow they become the person you cannot imagine living without.
+      That is you. You have given me so much without ever keeping score.
+      Your kindness, your patience, your presence — I want you to know
+      that none of it has gone unseen. I see it all. Every single bit.
+      And my heart is full because of you.
+    </p>
+
+    <!-- 3 pillars matching her traits -->
+    <div class="three-pillars">
+
+      <div class="pillar reveal">
+        <span class="pillar-icon">💪</span>
+        <h3>You Always Supported Me</h3>
+        <p>
+          When I doubted myself, you were the quiet voice saying "you can do this."
+          You never gave up on me — even when I nearly gave up on myself.
+          That kind of loyalty is rare, and I treasure it more than words can say.
+        </p>
+      </div>
+
+      <div class="pillar reveal">
+        <span class="pillar-icon">😊</span>
+        <h3>You Made Me Smile Every Day</h3>
+        <p>
+          Even on the days when nothing else could, you found a way.
+          A small thing you said, a silly moment, your warmth —
+          you turned ordinary days into ones I actually looked forward to.
+          You are my favourite reason to smile.
+        </p>
+      </div>
+
+      <div class="pillar reveal">
+        <span class="pillar-icon">🤍</span>
+        <h3>You Were There in Hard Times</h3>
+        <p>
+          You did not disappear when things got heavy. You stayed.
+          You sat with me in the difficult moments without making me feel like a burden.
+          That is not something everyone can do — and it means everything to me.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Deep personal note -->
+    <div class="deep-note reveal">
+      <p>
+        You might not realize what those three things mean together —
+        but they are the exact things that have held me together on my worst days.
+        You showed up with your support when I was falling, your smile when I was drowning,
+        and your presence when I felt completely alone.
+        You are not just important to me, Sweet little mushroom —
+        you are <em>irreplaceable</em> to me.
+        There is truly no one else like you in my world, and I am so grateful
+        every single day that I get to have you in my life.
+      </p>
+      <span class="note-sign">— From someone who notices everything you do 🍄</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════ APOLOGY ══════ -->
+<section class="apology">
+  <div class="s-inner">
+    <span class="s-eyebrow reveal">🙏 With a Heavy & Honest Heart</span>
+    <h2 class="s-title reveal">I Am So Sorry, Sweet Little Mushroom</h2>
+
+    <div class="sorry-intro reveal">
+      Saying thank you without saying sorry would not be honest.
+      And you deserve all of my honesty. I have not always been the person
+      you deserved to have beside you. I have made mistakes — some small,
+      some not so small — and I am ashamed of all of them.
+      You gave me so much, and I did not always give you back what you deserved.
+      I need you to know: I am deeply, genuinely sorry.
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════ CLOSING MESSAGE ══════ -->
+<section class="closing-msg">
+  <div class="s-inner" style="text-align:center;">
+    <span class="closing-star reveal">⭐</span>
+    <h2 class="s-title reveal" style="color:var(--rose);">Keep Shining, My Little Star</h2>
+    <p class="closing-text reveal">
+      Even if I am not beside you someday —
+      I will always be watching over you, quietly,
+      in ways you may not even notice.
+      I will always keep a place for you in my heart,
+      no matter how far apart we are.
+      And from wherever I may be,
+      I will always, always wish for your happiness and your success —
+      every single day, without exception.
+    </p>
+    <span class="closing-sign reveal">🍄 &nbsp;—&nbsp; Always yours, watching from afar &nbsp;🌟</span>
+  </div>
+</section>
+
+
+<script>
+  /* ── Floating emojis ── */
+  const icons = ['🍄','🌸','💗','✨','🌿','💕','🍀','🌷','💫','🌱','🤍'];
+  const fc = document.getElementById('floaties');
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'floatie';
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.cssText = `
+      left: ${Math.random()*100}vw;
+      font-size: ${0.8 + Math.random()*0.9}rem;
+      animation-duration: ${9 + Math.random()*12}s;
+      animation-delay: ${Math.random()*15}s;
+    `;
+    fc.appendChild(el);
+  }
+
+  /* ── Scroll reveal ── */
+  const revEls = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+      }
+    });
+  }, { threshold: 0.1 });
+  revEls.forEach(el => ro.observe(el));
+
+  /* ── Pop burst on click ── */
+  const popEmojis = ['💗','💕','✨','🍄','🌸','💖','🌿','💫','🤍','🌷'];
+  function popBurst(e, count = 5) {
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('div');
+      d.className = 'pop';
+      d.textContent = popEmojis[Math.floor(Math.random() * popEmojis.length)];
+      d.style.cssText = `
+        left:${(e.clientX + (Math.random()-0.5)*60)}px;
+        top:${(e.clientY + (Math.random()-0.5)*60)}px;
+        animation-delay:${i*0.07}s;
+      `;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 1100);
+    }
+  }
+  document.addEventListener('click', e => popBurst(e, 4));
+</script>
+</body>
+</html>
